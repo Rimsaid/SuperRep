@@ -1,15 +1,21 @@
 // Stupar
 #include <iostream>
-#include <iomanip>
+#include <vector>
 using namespace std;
-
 int main() {
-    double a=0;
-    double b=10;
-    for (int i=1; i<=7; i++) {
-        a=a+b;
-        b=b*1.1;
+    int n, m;
+    cout<<"Enter n & m:";
+    cin>>n>>m;
+    vector<vector<int>>a(n, vector<int>(m));
+    int S=0;
+    for (int i=0; i<n; i++) {
+        for (int j=0; j<m; j++) {
+            a[i][j]=2*i+j;
+            cout<<a[i][j];
+            if (a[i][j]%2!=0)
+                S=S+a[i][j];
+        }
+        cout<<endl;
     }
-    cout<<"Runner walked by the week:"<<a<<"km";
-    return 0;
+    cout<<"Sum of odd elements="<<S<<endl;
 }
